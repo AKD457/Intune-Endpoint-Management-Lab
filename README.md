@@ -56,7 +56,7 @@ VM01     VM02
 
 Two Windows 11 devices were successfully enrolled into Microsoft Intune and are actively managed through the cloud-based endpoint management platform.
 
-![Enrolled Devices](screenshots/02-EnrolledDevices.png)
+![Enrolled Devices](screenshots/03-EnrolledDevices.png)
 
 ---
 
@@ -64,7 +64,7 @@ Two Windows 11 devices were successfully enrolled into Microsoft Intune and are 
 
 A device group named **Windows Devices** was created in Microsoft Entra ID to simplify policy targeting and management.
 
-![Device Group](screenshots/03-DeviceGroup.png)
+![Device Group](screenshots/05-DeviceGroup.png)
 
 ---
 
@@ -78,7 +78,7 @@ A compliance policy was created and assigned to managed endpoints requiring:
 - Password protection
 - Minimum password length of 8 characters
 
-![Compliance Policy](screenshots/04-ComplianceRequirements.png)
+![Compliance Policy](screenshots/07-ComplianceRequirements.png)
 
 ---
 
