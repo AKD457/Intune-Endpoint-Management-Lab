@@ -56,7 +56,7 @@ VM01     VM02
 
 Two Windows 11 devices were successfully enrolled into Microsoft Intune and are actively managed through the cloud-based endpoint management platform.
 
-![Enrolled Devices](screenshots/02-Devices-Enrolled.png)
+![Enrolled Devices](screenshots/02-EnrolledDevices.png)
 
 ---
 
@@ -64,7 +64,7 @@ Two Windows 11 devices were successfully enrolled into Microsoft Intune and are 
 
 A device group named **Windows Devices** was created in Microsoft Entra ID to simplify policy targeting and management.
 
-![Device Group](screenshots/03-Groups.png)
+![Device Group](screenshots/03-DeviceGroup.png)
 
 ---
 
@@ -78,7 +78,7 @@ A compliance policy was created and assigned to managed endpoints requiring:
 - Password protection
 - Minimum password length of 8 characters
 
-![Compliance Policy](screenshots/04-CompliancePolicy.png)
+![Compliance Policy](screenshots/04-ComplianceRequirements.png)
 
 ---
 
@@ -92,7 +92,7 @@ All enrolled devices successfully evaluated as compliant with the assigned compl
 - Non-Compliant Devices: 0
 - Total Devices: 2
 
-![Compliance Results](screenshots/06-ComplianceOverview.png)
+![Compliance Results](screenshots/06-ComplianceStatus.png)
 
 ---
 
@@ -105,7 +105,7 @@ A BitLocker encryption policy was deployed with the following configuration:
 - XTS-AES 256-bit encryption
 - Full disk encryption
 
-![BitLocker Policy](screenshots/09-BitLockerPolicy.png)
+![BitLocker Policy](screenshots/08-BitLockerPolicy.png)
 
 ---
 
@@ -113,7 +113,7 @@ A BitLocker encryption policy was deployed with the following configuration:
 
 BitLocker policy deployment was successfully applied to both managed devices.
 
-![BitLocker Policy Success](screenshots/10-BitLockerPolicy-Success.png)
+![BitLocker Policy Success](screenshots/09-BitLockerPolicy-Success.png)
 
 ---
 
@@ -121,7 +121,7 @@ BitLocker policy deployment was successfully applied to both managed devices.
 
 BitLocker recovery keys were successfully backed up to Microsoft Entra ID, enabling secure recovery and key management.
 
-![Recovery Keys](screenshots/10-RecoveryKey.png)
+![Recovery Keys](screenshots/11-RecoveryKey.png)
 
 ---
 
@@ -148,7 +148,7 @@ A security-focused configuration profile was deployed requiring:
 
 The policy successfully applied to all managed devices.
 
-![Screen Lock Policy](screenshots/11-ScreenLockPolicy.png)
+![Screen Lock Policy](screenshots/12-ScreenLockPolicy.png)
 
 ---
 
@@ -165,7 +165,7 @@ A pilot update ring was configured to manage update deployment.
 | Installation Behavior | Auto Install |
 | Active Hours | 8:00 AM - 5:00 PM |
 
-![Update Ring](screenshots/14-UpdateRing.png)
+![Update Ring](screenshots/13-UpdateRing.png)
 
 ---
 
