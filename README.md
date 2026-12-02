@@ -4,15 +4,16 @@
 
 This project demonstrates hands-on experience with Microsoft Intune and Microsoft Entra ID by deploying and managing Windows 11 endpoints in a cloud-managed environment.
 
-The lab environment was built to simulate real-world endpoint administration tasks including:
+The lab was built to simulate real-world endpoint administration tasks including:
 
 - Device enrollment
+- Device group management
 - Compliance policies
-- BitLocker management
-- Recovery key escrow
-- Device groups
+- BitLocker encryption
+- BitLocker recovery key escrow
 - Configuration profiles
 - Windows Update for Business
+- Endpoint compliance monitoring
 
 ---
 
@@ -22,25 +23,12 @@ The lab environment was built to simulate real-world endpoint administration tas
 |------------|------------|
 | Identity Platform | Microsoft Entra ID |
 | Endpoint Management | Microsoft Intune |
-| Devices Managed | 2 Windows 11 Virtual Machines |
-| Administrator Account | allen.admin |
-| Test User | john.test |
+| Operating System | Windows 11 |
+| Devices Managed | 2 Virtual Machines |
 | Device Group | Windows Devices |
 | Compliance Policy | Corporate Compliance Policy |
-| Update Policy | Pilot Update Ring |
-
----
-
-## Project Objectives
-
-- Enroll Windows devices into Microsoft Intune
-- Create device groups in Entra ID
-- Deploy compliance policies
-- Enable BitLocker encryption
-- Escrow BitLocker recovery keys to Entra ID
-- Configure screen lock policies
-- Configure Windows Update for Business
-- Verify device compliance
+| Encryption | BitLocker |
+| Update Management | Windows Update for Business |
 
 ---
 
@@ -57,7 +45,7 @@ Microsoft Entra ID
  └───────────────┘
         │
  ┌─────────┬─────────┐
- │         │         │
+ │         │
  ▼         ▼
 VM01     VM02
 ```
@@ -66,87 +54,118 @@ VM01     VM02
 
 ## Device Enrollment
 
-Both Windows 11 endpoints were successfully enrolled and managed through Microsoft Intune.
+Two Windows 11 devices were successfully enrolled into Microsoft Intune and are actively managed through the cloud-based endpoint management platform.
 
-screenshots/03-EnrolledDevices.png
+![Enrolled Devices](screenshots/02-Devices-Enrolled.png)
 
 ---
 
 ## Device Group Management
 
-A device group was created in Microsoft Entra ID to simplify policy assignments.
+A device group named **Windows Devices** was created in Microsoft Entra ID to simplify policy targeting and management.
 
-screenshots/05-DeviceGroup.png
+![Device Group](screenshots/03-Groups.png)
 
 ---
 
-## Compliance Policy
+## Compliance Policy Configuration
 
-A compliance policy was deployed requiring:
+A compliance policy was created and assigned to managed endpoints requiring:
 
-- BitLocker Encryption
+- BitLocker encryption
 - Secure Boot
 - TPM
-- Password Protection
-- Minimum Password Length
+- Password protection
+- Minimum password length of 8 characters
 
-screenshots/07-ComplianceRequirements.png
+![Compliance Policy](screenshots/04-CompliancePolicy.png)
 
 ---
 
 ## Compliance Results
 
-Both managed devices successfully evaluated as compliant.
+All enrolled devices successfully evaluated as compliant with the assigned compliance policy.
 
-screenshots/06-ComplianceOverview.png
+### Results
+
+- Compliant Devices: 2
+- Non-Compliant Devices: 0
+- Total Devices: 2
+
+![Compliance Results](screenshots/06-ComplianceOverview.png)
 
 ---
 
-## BitLocker Management
+## BitLocker Encryption Policy
 
-BitLocker encryption policies were deployed using Microsoft Intune.
+A BitLocker encryption policy was deployed with the following configuration:
 
-Configuration included:
+- TPM required
+- Device encryption required
+- XTS-AES 256-bit encryption
+- Full disk encryption
 
-- AES-XTS 256-bit Encryption
-- TPM Required
-- Full Drive Encryption
-- Device Encryption Required
+![BitLocker Policy](screenshots/09-BitLockerPolicy.png)
 
-screenshots/09-BitLockerPolicy.png
+---
+
+## BitLocker Deployment Validation
+
+BitLocker policy deployment was successfully applied to both managed devices.
+
+![BitLocker Policy Success](screenshots/10-BitLockerPolicy-Success.png)
 
 ---
 
 ## Recovery Key Escrow
 
-BitLocker recovery keys were successfully backed up to Microsoft Entra ID.
+BitLocker recovery keys were successfully backed up to Microsoft Entra ID, enabling secure recovery and key management.
 
-screenshots/10-RecoveryKey.png
+![Recovery Keys](screenshots/10-RecoveryKey.png)
+
+---
+
+## Endpoint Validation
+
+BitLocker encryption was validated directly on the endpoint using PowerShell and `manage-bde`.
+
+Validation confirmed:
+
+- Protection Status: ON
+- Encryption Status: 100%
+- TPM-based protection enabled
+
+![Endpoint Verification](screenshots/10-EndpointVerification.png)
 
 ---
 
 ## Configuration Profiles
 
-A screen lock policy was deployed requiring:
+A security-focused configuration profile was deployed requiring:
 
 - Password on wake
-- 15 minute inactivity timeout
+- 15-minute inactivity timeout
 
-screenshots/11-ScreenLockPolicy.png
+The policy successfully applied to all managed devices.
+
+![Screen Lock Policy](screenshots/11-ScreenLockPolicy.png)
 
 ---
 
 ## Windows Update for Business
 
-A pilot update ring was deployed.
+A pilot update ring was configured to manage update deployment.
 
-Configuration:
+### Configuration
 
-- Quality Updates Deferred 7 Days
-- Feature Updates Deferred 14 Days
-- Automatic Installation Enabled
+| Setting | Value |
+|----------|----------|
+| Quality Updates | 7 Day Deferral |
+| Feature Updates | 14 Day Deferral |
+| Installation Behavior | Auto Install |
+| Active Hours | 8:00 AM - 5:00 PM |
 
-screenshots/14-UpdateRing.png
+![Update Ring](screenshots/14-UpdateRing.png)
 
 ---
 
@@ -156,16 +175,20 @@ screenshots/14-UpdateRing.png
 - Microsoft Entra ID
 - Windows Endpoint Management
 - Device Enrollment
-- Compliance Policies
+- Device Compliance Policies
 - BitLocker Administration
-- Recovery Key Management
+- Recovery Key Escrow
 - Configuration Profiles
 - Windows Update for Business
 - Endpoint Security
 - Device Group Management
+- PowerShell Validation
+- Troubleshooting and Device Compliance Monitoring
 
 ---
 
 ## Resume Bullet
 
-Implemented Microsoft Intune endpoint management for Windows devices, including device enrollment, compliance policies, BitLocker encryption with recovery key escrow, configuration profiles, device group management, and Windows Update for Business across multiple managed endpoints.
+Implemented Microsoft Intune endpoint management for Windows devices, including device enrollment, compliance policies, BitLocker encryption with recovery key escrow, configuration profiles, device group management, Windows Update for Business, and endpoint compliance monitoring across multiple managed devices.
+
+---
